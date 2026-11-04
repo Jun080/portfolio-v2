@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Bowlby+One&family=Manrope:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+h1,
+.h1 {
+  font-family: 'Bowlby One', sans-serif;
+  font-size: 140px;
+  font-weight: 400;
+  line-height: 120px;
+  letter-spacing: 3px;
+}
+
+h2,
+.h2 {
+  font-family: 'Bowlby One', sans-serif;
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -1.5px;
+}
+
+h3,
+.h3 {
+  font-family: 'Bowlby One', sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 27px;
+  letter-spacing: -0.9px;
+}
+
+p,
+li,
+.p {
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.66px;
+}
+
+.p-highlight {
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.66px;
+}
+
+.button-text {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+
+label,
+.label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 12px;
+  letter-spacing: -0.36px;
+}
+
+.experience-title {
+  font-family: 'Bowlby One', sans-serif;
+  font-size: 170px;
+  font-weight: 400;
+  line-height: 170px;
+  letter-spacing: 3px;
+}

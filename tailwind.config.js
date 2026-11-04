@@ -1,0 +1,70 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  safelist: [
+    'bg-neutral-500',
+    'bg-blue-800',
+    'bg-blue-900',
+    'bg-neutral-900',
+    'text-neutral-500',
+    'text-neutral-100',
+    'text-neutral-900',
+    'text-blue-100',
+    'text-blue-800',
+    'text-blue-900',
+  ],
+  theme: {
+    extend: {
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '10px',
+        lg: '16px',
+        xl: '24px',
+        xxl: '32px',
+        xxxl: '40px',
+        half: '60px',
+        base: '103px',
+        half_double_base: '146px',
+        double_base: '206px',
+      },
+      borderRadius: {
+        sm: '4px',
+        md: '8px',
+        lg: '16px',
+      },
+      stroke: {
+        "blue-200": "#B6CCF6",
+        "neutral-500": "#003B7A",
+      },
+      colors: {
+        blue: {
+          50: '#E2FDFF',
+          100: '#CCE4FB',
+          200: '#B6CCF6',
+          300: '#A1B3F2',
+          400: '#8B9BEE',
+          500: '#7582E9',
+          600: '#5F6AE5',
+          700: '#4A51E1',
+          800: '#3439DC',
+          900: '#1E20D8',
+        },
+        neutral: {
+          50: '#DFEAF7',
+          100: '#CEDFF3',
+          200: '#BED4EF',
+          300: '#ADC9EB',
+          400: '#9DBEE7',
+          500: '#003B7A',
+          600: '#00346B',
+          700: '#002C5C',
+          800: '#00254C',
+          900: '#001D3D',
+        },
+      },
+    },
+  },
+  plugins: [],
+}
+

@@ -1,0 +1,73 @@
+@config "../../tailwind.config.js";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@reference "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+.text-neutral-700 strong {
+    @apply text-blue-800;
+}
+
+.text-blue-900 strong {
+    @apply text-neutral-900;
+}
+
+.text-neutral-100 strong {
+    @apply text-neutral-50;
+}
+
+.p-texte {
+    @apply flex flex-col gap-base mt-double_base mb-base relative;
+
+    & button {
+        @apply absolute top-px right-px;
+    }
+
+    & p {
+        @apply w-8/12;
+
+        &:last-of-type {
+            @apply w-full text-right pl-[10%];
+        }
+    }
+}
+
+#formation .p-texte {
+    @apply mt-base;
+
+    & p {
+        @apply w-8/12;
+
+        &:nth-child(2) {
+            @apply w-full text-right pl-[20%];
+        }
+
+        &:last-of-type {
+            @apply w-8/12 text-left pl-0;
+        }
+    }
+}
+
+header {
+    @apply fixed top-0 left-0 z-50;
+    transform: translateY(-101%);
+    transition: transform 1s ease;
+}
+
+header.header-visible {
+    transform: translateY(0);
+}
