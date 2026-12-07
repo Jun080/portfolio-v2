@@ -1,103 +1,35 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import Button from "./button";
+import { Link } from "react-router";
+import Tag, { TagList } from "./tag";
+import { projectPath, type Project } from "../../data/projects";
 
-interface CardProjectProps {
-    number: string;
-    title: string;
-    image: string;
-    description: string;
-    frameworks: string[];
-    tools?: string[];
-    linkProjects: string;
-}
-
-export default function CardProject({
-    number,
-    title,
-    image,
-    description,
-    frameworks,
-    tools,
-    linkProjects,
-}: CardProjectProps) {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const cardTextRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const container = containerRef.current;
-        const cardText = cardTextRef.current;
-
-        if (!container || !cardText) return;
-
-        const TL = gsap.timeline({ paused: true });
-
-        TL.to(cardText, {
-            opacity: 1,
-            duration: 0.3,
-            ease: "power2.out",
-        });
-
-        const handleMouseEnter = () => TL.play();
-        const handleMouseLeave = () => TL.reverse();
-
-        container.addEventListener("mouseenter", handleMouseEnter);
-        container.addEventListener("mouseleave", handleMouseLeave);
-
-        return () => {
-            container.removeEventListener("mouseenter", handleMouseEnter);
-            container.removeEventListener("mouseleave", handleMouseLeave);
-        };
-    }, []);
-
+export default function CardProject({ project }: { project: Project }) {
+    const { slug, number, title, image, description, frameworks, tools = [], inProgress } = project;
     return (
-        <div className="flex flex-col gap-xxl flex-shrink-0 w-[940px]">
+        <li data-project-card className="project-card relative flex flex-col gap-xxl rounded-lg">
             <h3 className="text-neutral-100 h2">
-                <span className="p">{number}.</span> {title}
+                <Link className="project-link" to={projectPath(slug)}>
+                    <span className="p">{number}.</span> {title}
+                    {inProgress && <><span className="sr-only">,</span> <span className="project-badge"><Tag tone="neutral-100">En cours</Tag></span></>}
+                </Link>
             </h3>
 
-            <div
-                ref={containerRef}
-                className="relative aspect-video rounded-lg overflow-hidden cursor-pointer"
-            >
-                <a href={linkProjects} target="_blank" rel="noopener noreferrer">
-                    <div
-                        ref={cardTextRef}
-                        className="absolute top-0 left-0 w-full h-full bg-blue-200 flex flex-col justify-between p-base opacity-0"
-                    >
-                        <p 
-                            className="text-blue-900"
-                            dangerouslySetInnerHTML={{ __html: description }}
-                        />
-
-                        <div className="flex flex-wrap gap-sm">
-                            {frameworks.map((framework, index) => (
-                                <Button
-                                    key={`framework-${index}`}
-                                    color="blue-800"
-                                    as="p"
-                                >
-                                    {framework}
-                                </Button>
-                            ))}
-                            {tools && tools.map((tool, index) => (
-                                <Button
-                                    key={`tool-${index}`}
-                                    color="neutral-900"
-                                    as="p"
-                                >
-                                    {tool}
-                                </Button>
-                            ))}
-                        </div>
+            <div className="project-media relative rounded-lg overflow-hidden">
+                <img
+                    src={image}
+                    alt=""
+                    width={1410}
+                    height={725}
+                    loading="lazy"
+                    className="w-full h-auto aspect-video object-cover"
+                />
+                <div className="project-details bg-blue-200 flex flex-col justify-between gap-lg">
+                    <p className="text-blue-900">{description}</p>
+                    <div className="flex flex-wrap gap-sm">
+                        <TagList label="Technologies" items={frameworks} tone="blue-800" />
+                        <TagList label="Outils" items={tools} tone="neutral-900" />
                     </div>
-                    <img
-                        src={image}
-                        alt={title}
-                        className="w-full h-full object-cover"
-                    />
-                </a>
+                </div>
             </div>
-        </div>
+        </li>
     );
 }
