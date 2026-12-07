@@ -1,6 +1,4 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import Button from "./button";
+import Tag, { TagList } from "./tag";
 
 type CardColor = "neutral-500" | "blue-900" | "neutral-900" | "blue-800";
 
@@ -9,7 +7,7 @@ interface CardExperienceProps {
     role: string;
     date: string;
     badge: string;
-    descriptionLines: string[];
+    descriptionLines: React.ReactNode[];
     frameworks: string[];
     tools?: string[];
     colorCard?: CardColor;
@@ -23,58 +21,35 @@ export default function CardExperience({
     badge,
     descriptionLines,
     frameworks,
-    tools,
+    tools = [],
     colorCard = "neutral-500",
     className = "",
 }: CardExperienceProps) {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const cardTextRef = useRef<HTMLDivElement>(null);
+    const isLight = colorCard === "neutral-500";
 
     return (
-        <div className={`flex flex-col ${className}`}>
+        <article className={`flex flex-col ${className}`}>
             <h3 className={`experience-title -mb-xxxl uppercase text-${colorCard}`}>{company}</h3>
-            <div
-                ref={containerRef}
-                className="relative rounded-lg overflow-hidden"
-            >
-                <div
-                    ref={cardTextRef}
-                    className={`bg-${colorCard} flex flex-col p-base gap-lg`}
-                >
+            <div className="relative rounded-lg overflow-hidden">
+                <div className={`bg-${colorCard} flex flex-col p-base gap-lg`}>
                     <div className="flex flex-col gap-lg">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-md">
                             <p className="h3 text-blue-100">{role}</p>
-                                <Button color={colorCard === "neutral-500" ? "blue-800" : "neutral-100"} arrow="none" as="p">{badge}</Button>
+                            <Tag tone={isLight ? "blue-800" : "neutral-100"}>{badge}</Tag>
                         </div>
                         <p className="p-highlight text-blue-100">{date}</p>
                     </div>
                     <ul className="text-neutral-100 flex flex-col gap-xl mt-base mb-xxxl">
                         {descriptionLines.map((line, index) => (
-                            <li key={`line-${index}`} dangerouslySetInnerHTML={{ __html: line }}></li>
+                            <li key={`line-${index}`}>{line}</li>
                         ))}
                     </ul>
                     <div className="flex flex-wrap gap-sm">
-                        {frameworks.map((framework, index) => (
-                            <Button
-                                key={`framework-${index}`}
-                                color="neutral-100"
-                                as="p"
-                            >
-                                {framework}
-                            </Button>
-                        ))}
-                        {tools && tools.map((tool, index) => (
-                            <Button
-                                key={`tool-${index}`}
-                                color={colorCard === "neutral-500" ? "blue-800" : "neutral-900"}
-                                as="p"
-                            >
-                                {tool}
-                            </Button>
-                        ))}
+                        <TagList label="Technologies" items={frameworks} tone="neutral-100" />
+                        <TagList label="Outils" items={tools} tone={isLight ? "blue-800" : "neutral-900"} />
                     </div>
                 </div>
             </div>
-        </div>
+        </article>
     );
 }

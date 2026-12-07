@@ -1,130 +1,113 @@
 import type { RefObject } from "react";
-import { useEffect } from 'react'
-import gsap from 'gsap'
-import ScrollTrigger from 'gsap/ScrollTrigger'
-import ScrollSmoother from 'gsap/ScrollSmoother'
-import ScrollToPlugin from 'gsap/ScrollToPlugin'
+import { useEffect, useLayoutEffect } from "react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+import ScrollSmoother from "gsap/ScrollSmoother";
+import ScrollToPlugin from "gsap/ScrollToPlugin";
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin)
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
+
+export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
+export const HORIZONTAL_PROJECTS = `${MOTION_OK} and (min-width: 1024px)`;
+
+const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export function scrollToTarget(target: Element | number, smooth = !prefersReducedMotion()) {
+    const smoother = ScrollSmoother.get();
+    if (smoother) {
+        if (typeof target === "number") {
+            smoother.scrollTo(target, smooth);
+        } else {
+            const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+            smoother.scrollTo(smoother.scrollTop() + target.getBoundingClientRect().top - margin, smooth);
+        }
+    } else if (typeof target === "number") {
+        window.scrollTo({ top: target });
+    } else {
+        target.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+    }
+}
+
+export function focusTarget(target: HTMLElement) {
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+}
 
 // smooth scroll et scroll vers les ancres
 export function useScrollSmooth() {
-  useEffect(() => {
-    ScrollSmoother.create({
-      wrapper: '#smooth-wrapper',
-      content: '#smooth-content',
-      smooth: 1.3,
-      effects: true
-    })
-    
-    const handleClick = (e: Event) => {
-      const anchor = e.currentTarget as HTMLAnchorElement
-      const href = anchor.getAttribute('href')
-      
-      if (href?.startsWith('#')) {
-        e.preventDefault()
-        const target = document.querySelector(href)
-        if (target) {
-          gsap.to(window, {
-            duration: 1.3,
-            scrollTo: target,
-            ease: 'power3.out'
-          })
-        }
-      }
-    }
+    useLayoutEffect(() => {
+        const mm = gsap.matchMedia();
+        mm.add(MOTION_OK, () => {
+            const smoother = ScrollSmoother.create({
+                wrapper: "#smooth-wrapper",
+                content: "#smooth-content",
+                smooth: 1.3,
+                effects: true,
+            });
+            return () => smoother.kill();
+        });
+        return () => mm.revert();
+    }, []);
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', handleClick)
-    })
+    useEffect(() => {
+        const handleClick = (e: MouseEvent) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const anchor = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+            const id = anchor?.getAttribute("href")?.slice(1);
+            const target = id ? document.getElementById(id) : null;
+            if (!target) return;
 
-    return () => {
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.removeEventListener('click', handleClick)
-      })
-    }
-  }, [])
+            e.preventDefault();
+
+            focusTarget(target);
+            requestAnimationFrame(() => scrollToTarget(target));
+            history.pushState(null, "", `#${id}`);
+        };
+
+        document.addEventListener("click", handleClick);
+        return () => document.removeEventListener("click", handleClick);
+    }, []);
 }
 
 // animation du header sauf sur la section projets
 export function useHeaderVisibility() {
-  useEffect(() => {
-    const header = document.querySelector('header')
-    const projectsSection = document.querySelector('#projets')
-    const scrollContainer = projectsSection?.querySelector('.inline-flex')
-    if (!header || !projectsSection || !scrollContainer) return
+    useEffect(() => {
+        const header = document.querySelector("header");
+        if (!header) return;
 
-    let isInProjects = false
-    let lastScrollY = 0
+        let lastScrollY = window.scrollY;
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+            header.classList.toggle("header-visible", currentScrollY < 10 || currentScrollY < lastScrollY);
+            lastScrollY = currentScrollY;
+        };
 
-    const scrollWidth = scrollContainer.scrollWidth - window.innerWidth
-    
-    ScrollTrigger.create({
-      trigger: projectsSection,
-      start: "top top",
-      end: () => `+=${scrollWidth}`,
-      onEnter: () => { 
-        isInProjects = true
-        header.classList.remove('header-visible')
-      },
-      onEnterBack: () => { 
-        isInProjects = true
-        header.classList.remove('header-visible')
-      },
-      onLeaveBack: () => { 
-        isInProjects = false
-      },
-      onLeave: () => { 
-        isInProjects = false
-      }
-    })
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY
-      const scrollingUp = currentScrollY < lastScrollY
-
-      if (isInProjects) {
-        header.classList.remove('header-visible')
-      } else {
-        if (scrollingUp) {
-          header.classList.add('header-visible')
-        } else {
-          header.classList.remove('header-visible')
-        }
-      }
-
-      lastScrollY = currentScrollY
-    }
-
-    window.addEventListener('scroll', handleScroll)
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill())
-    }
-  }, [])
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 }
 
 // stack des cards expériences
-export function useStickyCardsAnimation(cardWrappers: RefObject<HTMLDivElement | null>[]) {
-  useEffect(() => {
-    cardWrappers.forEach((wrapper) => {
-      if (!wrapper.current) return;
-      const card = wrapper.current.querySelector('.card');
-      if (!card) return;
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: wrapper.current,
-            start: "top 50px top",
-            end: "center top",
-            scrub: true,
-          }
-        })
-        .set(card, { scale: 1 })
-        .to(card, { scale: 0.6, ease: "none" }, 0.01);
-    });
-    return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    };
-  }, [cardWrappers]);
+export function useStickyCardsAnimation(container: RefObject<HTMLElement | null>) {
+    useEffect(() => {
+        const mm = gsap.matchMedia();
+        mm.add(MOTION_OK, () => {
+            container.current?.querySelectorAll<HTMLElement>(".card-wrapper").forEach((wrapper) => {
+                const card = wrapper.querySelector(".card");
+                if (!card) return;
+                gsap.timeline({
+                    scrollTrigger: {
+                        trigger: wrapper,
+                        start: "top 50px top",
+                        end: "center top",
+                        scrub: true,
+                    },
+                })
+                    .set(card, { scale: 1 })
+                    .to(card, { scale: 0.6, ease: "none" }, 0.01);
+            });
+        });
+        return () => mm.revert();
+    }, [container]);
 }
