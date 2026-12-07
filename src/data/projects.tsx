@@ -21,7 +21,7 @@ const caseStudy = (content: Partial<Record<"projet" | "role" | "choix" | "access
     { title: "Le projet", content: content.projet ?? null },
     { title: "Mon rôle", content: content.role ?? null },
     { title: "Choix techniques", content: content.choix ?? null },
-    { title: "Accessibilité", content: content.accessibilite ?? null },
+    ...(content.accessibilite === false ? [] : [{ title: "Accessibilité", content: content.accessibilite ?? null }]),
     { title: "Ce que j’en retiens", content: content.bilan ?? null },
 ];
 
@@ -49,6 +49,7 @@ const projectList: ProjectData[] = [
         facts: [
             { label: "Année", value: "2026" },
             { label: "Cadre", value: "Projet personnel" },
+            { label: "Mon rôle", value: "Conception complète, développement assisté par IA" },
             { label: "Accès", value: "Application privée (connexion requise)" },
         ],
         sections: caseStudy({
@@ -76,6 +77,56 @@ const projectList: ProjectData[] = [
                     <li><strong>GitHub Actions</strong>&nbsp;: déploiement automatique sur GitHub Pages.</li>
                 </ul>
             ),
+            role: (
+                <>
+                    <p>
+                        J’ai conçu Makeup Planner <strong>pour mon propre usage</strong>&nbsp;: j’ai tout pensé à partir de mes besoins,
+                        des fonctionnalités au parcours dans l’application.
+                    </p>
+                    <p>
+                        C’est aussi le premier projet que j’ai développé en <strong lang="en">vibe coding</strong>&nbsp;: je décrivais
+                        ce que je voulais à une IA, qui écrivait le code. J’ai volontairement choisi des langages et des outils que je
+                        connaissais déjà (React, TypeScript, Supabase), pour comprendre ce qui était produit.
+                    </p>
+                </>
+            ),
+            accessibilite: (
+                <>
+                    <p>
+                        Pendant le développement, j’ai seulement demandé à l’IA de faire très attention à l’accessibilité. Tout semblait correct, mais un <strong>audit complet du code</strong> a montré des problèmes bloquants&nbsp;:
+                    </p>
+                    <ul className="project-list">
+                        <li>les cartes (posts, makeups, produits) ne s’ouvraient qu’au doigt, <strong>pas au clavier</strong>&nbsp;;</li>
+                        <li>les fenêtres qui s’ouvrent en bas de l’écran laissaient le focus partir dans la page derrière, sans fermeture avec Échap&nbsp;;</li>
+                        <li>treize champs n’avaient qu’un texte indicatif, <strong>sans étiquette</strong>&nbsp;;</li>
+                        <li>les textes gris et le rose n’atteignaient pas le contraste minimum de 4,5:1.</li>
+                    </ul>
+                    <p>J’ai ensuite fait corriger l’application point par point&nbsp;:</p>
+                    <ul className="project-list">
+                        <li><strong>Lisibilité</strong>&nbsp;: contrastes d’au moins 4,5:1 partout, y compris en mode sombre, et contours des champs bien visibles.</li>
+                        <li>
+                            <strong>Clavier</strong>&nbsp;: focus visible, cartes utilisables au clavier, fenêtres qui gardent le focus, se ferment
+                            avec Échap et le rendent au bouton de départ, ajout de photo et sélection de contenus possibles sans la souris.
+                        </li>
+                        <li>
+                            <strong>Lecteurs d’écran</strong>&nbsp;: tous les champs ont un nom, les jours du calendrier sont annoncés en entier,
+                            les boutons à deux positions disent s’ils sont activés, et les erreurs sont lues automatiquement.
+                        </li>
+                        <li>
+                            <strong>Confort</strong>&nbsp;: lien d’évitement, zones tactiles d’au moins 44&nbsp;px et respect de la réduction
+                            des animations du téléphone.
+                        </li>
+                    </ul>
+                </>
+            ),
+            bilan: (
+                <p>
+                    Le <span lang="en">vibe coding</span> m’a permis d’avancer très vite sur un outil dont j’avais besoin. Mais il ne
+                    remplace pas les connaissances&nbsp;: c’est parce que je connaissais déjà React, TypeScript et Supabase que je pouvais
+                    relire le code, repérer ce qui n’allait pas et guider l’IA. Même chose pour l’accessibilité&nbsp;: demander d’y faire
+                    attention ne suffit pas. Sans audit, l’application aurait gardé des écrans impossibles à utiliser au clavier.
+                </p>
+            ),
         }),
     },
     {
@@ -90,6 +141,7 @@ const projectList: ProjectData[] = [
         facts: [
             { label: "Année", value: "2025" },
             { label: "Type", value: "Application full-stack (front + API)" },
+            { label: "Mon rôle", value: "Projet individuel : idée, design et développement" },
         ],
         sections: caseStudy({
             projet: (
@@ -110,6 +162,38 @@ const projectList: ProjectData[] = [
                     </ul>
                 </>
             ),
+            role: (
+                <>
+                    <p>Projet individuel&nbsp;: j’ai tout réalisé, de l’idée à la mise en ligne.</p>
+                    <ul className="project-list">
+                        <li><strong>Idée</strong> et concept du blog.</li>
+                        <li><strong>Design</strong> de l’interface, inspirée de l’univers du jeu.</li>
+                        <li><strong>Développement</strong> du front React et de l’API Node.js, puis mise en ligne sur Render.</li>
+                    </ul>
+                </>
+            ),
+            accessibilite: (
+                <p>
+                    L’accessibilité n’était pas un objectif du projet. En auditant la page d’accueil avec l’outil <strong>axe</strong>,
+                    la base est correcte&nbsp;: la langue est déclarée, la page est structurée en zones (en-tête, navigation, contenu
+                    principal, pied de page) et le focus clavier reste visible. Deux points sont relevés&nbsp;: le titre «&nbsp;Dernières
+                    trouvailles&nbsp;», vert sur bleu clair, n’a qu’un contraste de 2,93:1 pour un minimum de 4,5:1, et la page contient
+                    deux zones d’en-tête au lieu d’une.
+                </p>
+            ),
+            bilan: (
+                <>
+                    <p>
+                        Archipel ACNH m’a fait sortir du front-end&nbsp;: concevoir une <strong>API</strong> avec Express, structurer
+                        les données dans MongoDB, sécuriser les comptes avec des jetons <strong>JWT</strong> et gérer l’envoi d’images.
+                    </p>
+                    <p>
+                        Séparer le projet en deux applications, un front et une API, m’a appris à penser les échanges entre les deux&nbsp;:
+                        ce que le front demande, ce que l’API renvoie, et comment gérer les erreurs. <strong>Docker</strong> m’a aussi
+                        permis de lancer la base de données en local en une commande, sans rien installer à la main.
+                    </p>
+                </>
+            ),
         }),
     },
     {
@@ -124,6 +208,7 @@ const projectList: ProjectData[] = [
         facts: [
             { label: "Année", value: "2025" },
             { label: "Cadre", value: "Projet d’école, mastère à l’ECV" },
+            { label: "Mon rôle", value: "Projet individuel : idée, design et développement" },
         ],
         sections: caseStudy({
             projet: (
@@ -147,6 +232,37 @@ const projectList: ProjectData[] = [
                     <li><strong>API Puter AI</strong>&nbsp;: suggestions d’activités et réponses personnalisées.</li>
                 </ul>
             ),
+            role: (
+                <>
+                    <p>Projet individuel&nbsp;: j’ai tout réalisé, de l’idée à la mise en ligne.</p>
+                    <ul className="project-list">
+                        <li><strong>Idée</strong> et concept de l’application.</li>
+                        <li><strong>Design</strong>&nbsp;: interface (UI) et parcours en trois étapes (UX).</li>
+                        <li><strong>Développement</strong> et mise en ligne sur Vercel.</li>
+                    </ul>
+                </>
+            ),
+            accessibilite: (
+                <p>
+                    L’accessibilité n’était pas un objectif du projet. En auditant la page d’accueil avec l’outil <strong>axe</strong>,
+                    la base reste pourtant saine&nbsp;: la langue de la page est déclarée, les titres sont structurés et le focus clavier
+                    reste visible. Le seul point relevé est l’absence de zone principale (main) pour regrouper le contenu.
+                </p>
+            ),
+            bilan: (
+                <>
+                    <p>
+                        Mener PlanIt seule, de l’idée à la mise en ligne, m’a fait passer par toutes les étapes d’un projet&nbsp;: imaginer
+                        le concept, concevoir le parcours, puis le développer.
+                    </p>
+                    <p>
+                        Construire l’application <strong>sans framework</strong>, avec mes propres composants JavaScript et le localStorage,
+                        m’a fait comprendre ce que des outils comme React prennent en charge&nbsp;: l’état de l’application, la mise à jour
+                        de l’interface, la réutilisation des composants. Brancher deux <strong>API externes</strong> (Wikidata et Puter AI)
+                        m’a aussi appris à gérer des données qui arrivent de façon asynchrone et des réponses pas toujours prévisibles.
+                    </p>
+                </>
+            ),
         }),
     },
     {
@@ -156,11 +272,12 @@ const projectList: ProjectData[] = [
         description: <><strong>Meetup</strong> est une plateforme de gestion et d’organisation d’événements communautaires permettant de créer, planifier et coordonner facilement des rencontres et activités, dans une interface simple et collaborative.</>,
         frameworks: ["JavaScript", "CSS"],
         tools: ["Supabase", "Figma"],
-        liveUrl: "https://pec2-psi.vercel.app/",
         repoUrl: "https://github.com/Jun080/PEC-meeting",
         facts: [
             { label: "Année", value: "2025" },
             { label: "Équipe", value: "4 personnes" },
+            { label: "Mon rôle", value: "Design et développement front-end" },
+            { label: "Accès", value: "Site hors ligne (base de données archivée)" },
         ],
         sections: caseStudy({
             projet: (
@@ -169,12 +286,35 @@ const projectList: ProjectData[] = [
                     créer, planifier et coordonner des rencontres et des activités. Projet réalisé à quatre.
                 </p>
             ),
+            role: (
+                <ul className="project-list">
+                    <li>
+                        <strong>Design complet</strong> de la plateforme sur Figma&nbsp;: choix des couleurs, interface (UI) et parcours
+                        utilisateur (UX).
+                    </li>
+                    <li><strong>Développement front-end</strong>, avec le reste de l’équipe.</li>
+                </ul>
+            ),
             choix: (
                 <ul className="project-list">
                     <li><strong>JavaScript natif</strong>&nbsp;: une application front-end sans framework.</li>
                     <li><strong>Supabase</strong>&nbsp;: base de données et services back-end.</li>
                     <li><strong>Figma</strong>&nbsp;: maquettes réalisées en amont du développement.</li>
                 </ul>
+            ),
+            accessibilite: false,
+            bilan: (
+                <>
+                    <p>
+                        À l’époque, l’accessibilité ne faisait pas partie du projet. En auditant la page d’accueil avec l’outil
+                        <strong>axe</strong>, je relève par exemple des <strong>images sans alternative textuelle</strong> et un message
+                        d’erreur écrit en blanc sur fond bleu clair, avec un contraste de 1,68:1 pour un minimum de 4,5:1.
+                    </p>
+                    <p>
+                        Ce sont exactement les erreurs que j’ai appris à corriger chez Uni-Médias. Aujourd’hui, je les prends en compte
+                        <strong> dès la maquette</strong>, comme sur Calyune et le site de l’École d’Aïkido Tadashi Abe.
+                    </p>
+                </>
             ),
         }),
     },

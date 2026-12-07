@@ -109,11 +109,11 @@ header.header-visible {
     transform: translateY(0);
 }
 
-.in-projects header {
-    transform: translateY(-101%);
+.menu-toggle {
+    @apply items-center gap-md min-h-[44px] min-w-[44px] p-0 bg-transparent border-none text-neutral-900 cursor-pointer;
 }
 
-header:focus-within {
+header:has(:focus-visible) {
     transform: translateY(0);
     transition-duration: 0.2s;
 }
