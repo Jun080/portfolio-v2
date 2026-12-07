@@ -50,7 +50,7 @@ const formations: Formation[] = [
             <><strong>IA no-code</strong></>,
             <><strong>DevOps</strong></>,
         ],
-        frameworks: ["TypeScript", "Node.js", "Express.js"],
+        frameworks: ["TypeScript", "Node.js"],
         tools: ["MongoDB", "Docker", "Figma"],
     },
 ];

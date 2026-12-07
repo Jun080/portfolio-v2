@@ -13,7 +13,7 @@ export default function Experiences() {
                 <p><strong>Depuis 2022</strong>, j’ai évolué en alternance dans différentes entreprises, ce qui m’a permis de travailler sur des <strong>projets réels</strong>, d’apprendre à <strong>collaborer</strong> avec des équipes produit et design, et de gagner en rigueur.</p>
                 <p>Aujourd’hui, je souhaite <strong>continuer à progresser</strong> techniquement tout en développant une approche <strong>plus créative</strong> du code.</p>
             </div>
-            <div ref={cardsRef} id="cards-experiences" className="flex flex-col gap-double_base px-base">
+            <div ref={cardsRef} id="cards-experiences" className="flex flex-col gap-double_base px-base pb-double_base">
                 <div className="card-wrapper">
                     <div className="card">
                         <CardExperience

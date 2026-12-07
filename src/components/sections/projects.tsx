@@ -27,7 +27,6 @@ export default function Projects() {
                     pin: true,
                     anticipatePin: 1,
                     invalidateOnRefresh: true,
-                    onToggle: (self) => document.documentElement.classList.toggle("in-projects", self.isActive),
                 },
             });
             tl.to(track, { x: () => -distance(), ease: "none", duration: 1 }).to({}, { duration: HOLD });
@@ -44,7 +43,6 @@ export default function Projects() {
 
             return () => {
                 track.removeEventListener("focusin", handleFocusIn);
-                document.documentElement.classList.remove("in-projects");
             };
         });
 
