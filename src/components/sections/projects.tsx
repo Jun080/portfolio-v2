@@ -16,20 +16,18 @@ export default function Projects() {
         const mm = gsap.matchMedia();
         mm.add(HORIZONTAL_PROJECTS, () => {
             const distance = () => track.scrollWidth - window.innerWidth;
-            const HOLD = 0.2;
-
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: wrapper,
                     start: "top top",
-                    end: () => `+=${distance() * (1 + HOLD)}`,
-                    scrub: 0.6,
+                    end: () => `+=${distance()}`,
+                    scrub: true,
                     pin: true,
                     anticipatePin: 1,
                     invalidateOnRefresh: true,
                 },
             });
-            tl.to(track, { x: () => -distance(), ease: "none", duration: 1 }).to({}, { duration: HOLD });
+            tl.to(track, { x: () => -distance(), ease: "none" });
 
             const handleFocusIn = (e: FocusEvent) => {
                 const card = (e.target as Element).closest<HTMLElement>("[data-project-card]");
@@ -37,7 +35,7 @@ export default function Projects() {
                 if (!card || !st) return;
                 const offset = card.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft);
                 const progress = gsap.utils.clamp(0, 1, offset / distance());
-                requestAnimationFrame(() => scrollToTarget(st.start + (progress * (st.end - st.start)) / (1 + HOLD), false));
+                requestAnimationFrame(() => scrollToTarget(st.start + progress * (st.end - st.start), false));
             };
             track.addEventListener("focusin", handleFocusIn);
 

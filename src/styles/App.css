@@ -69,7 +69,7 @@ footer {
 }
 
 .p-texte {
-    @apply flex flex-col gap-base mt-double_base mb-base relative;
+    @apply flex flex-col gap-base relative;
 }
 
 @media (min-width: 768px) {
@@ -78,24 +78,19 @@ footer {
     }
 
     .p-texte > p:last-of-type {
-        @apply w-full text-right pl-[10%];
+        @apply w-[90%] self-end text-right;
     }
 
     .p-texte > .cta {
         @apply absolute top-px right-px;
     }
 
-    #formation .p-texte,
-    #experience .p-texte {
-        @apply mt-base;
-    }
-
     #formation .p-texte > p:nth-child(2) {
-        @apply w-full text-right pl-[20%];
+        @apply w-[60%] self-end text-right;
     }
 
     #formation .p-texte > p:last-of-type {
-        @apply w-8/12 text-left pl-0;
+        @apply w-8/12 self-start text-left;
     }
 }
 
@@ -122,25 +117,25 @@ header:has(:focus-visible) {
     @apply underline underline-offset-4;
 }
 
+.projects-wrapper {
+    @apply flex flex-col gap-base py-base;
+}
+
 .projects-title {
-    @apply px-base pt-base;
+    @apply px-base;
 }
 
 .projects-track {
-    @apply flex flex-col gap-double_base px-base py-base;
+    @apply flex flex-col gap-double_base px-base;
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .projects-wrapper {
-        @apply flex flex-col h-screen overflow-x-clip;
-    }
-
-    .projects-title {
-        @apply pt-half;
+        @apply h-screen overflow-x-clip gap-0 pt-half pb-xxl;
     }
 
     .projects-track {
-        @apply inline-flex flex-row items-center flex-1 min-h-0 w-max self-start gap-xxl py-0 px-base;
+        @apply inline-flex flex-row items-end flex-1 min-h-0 w-max self-start gap-xxl;
     }
 
     .project-card {
@@ -200,7 +195,7 @@ header:has(:focus-visible) {
 }
 
 .formation-grid {
-    @apply mt-base grid gap-xl;
+    @apply grid gap-xl;
 }
 
 .formation-card {
@@ -287,7 +282,7 @@ header:has(:focus-visible) {
 }
 
 .contact-intro {
-    @apply max-w-[30ch];
+    @apply flex flex-col gap-[1rem]
 }
 
 .contact-email {
@@ -396,10 +391,6 @@ header:has(:focus-visible) {
 .project-facts {
     @apply grid gap-lg;
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-}
-
-.project-facts dd {
-    @apply mt-xs;
 }
 
 .project-section {

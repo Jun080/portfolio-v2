@@ -3,6 +3,7 @@ import CardFormation, { type Formation } from "../ui/card-formation";
 const formations: Formation[] = [
     {
         diploma: "Bachelor Développeur Web",
+        detail: "1re et 2e années",
         school: "HETIC",
         start: 2021,
         end: 2023,
@@ -20,6 +21,7 @@ const formations: Formation[] = [
     },
     {
         diploma: "Bachelor Développeur Web",
+        detail: "2e et 3e années, diplômée",
         school: "EEMI",
         start: 2023,
         end: 2025,
@@ -30,7 +32,7 @@ const formations: Formation[] = [
             <>Frameworks <strong>back-end</strong></>,
             <>Projets <strong>Workshop</strong></>,
             <><strong>Déploiement web</strong></>,
-            <>Introduction à l’<strong>accessibilité</strong></>,
+            <>Introduction à l'<strong>accessibilité</strong></>,
         ],
         frameworks: ["React", "PHP", "Symfony", "Laravel", "Swift", "Kotlin"],
         tools: ["Supabase"],
@@ -43,7 +45,7 @@ const formations: Formation[] = [
         current: true,
         theme: "indigo",
         courses: [
-            <><strong>Design</strong> d’interface et logiciel</>,
+            <><strong>Design</strong> d'interface et logiciel</>,
             <>Frameworks <strong>front-end</strong></>,
             <>Frameworks <strong>back-end</strong></>,
             <><strong>Méthodes UX</strong></>,
@@ -57,12 +59,12 @@ const formations: Formation[] = [
 
 export default function Formations() {
     return (
-        <section id="formation" aria-labelledby="formation-titre" className="w-full bg-blue-200 relative overflow-hidden px-base pt-base pb-double_base">
-            <h2 id="formation-titre" className="h1 uppercase text-blue-700 h-fit">Formation</h2>
-            <div className="flex flex-col p-texte text-neutral-700 mt-0">
-                <p>Mes études m’ont permis de poser des <strong>bases solides</strong> et d’explorer <strong>différentes facettes</strong> du développement web.</p>
-                <p>J’y ai appris à <strong>structurer un projet</strong>, à comprendre ce qui se passe derrière une interface et à coder de manière <strong>plus propre</strong> et <strong>réfléchie</strong>.</p>
-                <p>Au fil des années, j’ai gagné en <strong>maturité technique</strong>. Je suis passée des fondamentaux du web à des sujets <strong>plus avancés</strong>, avec une <strong>meilleure compréhension</strong> du métier de <strong>développeur front-end</strong>.</p>
+        <section id="formation" aria-labelledby="formation-titre" className="w-full bg-blue-200 relative overflow-hidden flex flex-col gap-base px-base pt-base pb-double_base">
+            <h2 id="formation-titre" className="h1 uppercase text-blue-700">Formation</h2>
+            <div className="p-texte text-neutral-700">
+                <p>Mes études m'ont permis de poser des <strong>bases solides</strong> et d'explorer différentes facettes du développement web.</p>
+                <p>J'y ai appris à <strong>structurer un projet</strong>, à comprendre ce qui se passe derrière une interface et à coder de manière plus propre et réfléchie.</p>
+                <p>Aujourd'hui en mastère <strong>Lead Developer Front End</strong> à l'ECV, je passe des fondamentaux du web à des sujets plus avancés, avec une meilleure compréhension du métier de développeuse front-end.</p>
             </div>
             <ol className="formation-grid">
                 {formations.map((formation) => (

@@ -5,6 +5,7 @@ export type FormationTheme = "blue" | "navy" | "indigo";
 
 export interface Formation {
     diploma: string;
+    detail?: string;
     school: string;
     start: number;
     end: number;
@@ -21,7 +22,7 @@ const themes: Record<FormationTheme, { card: string; tools: "neutral-900" | "blu
     indigo: { card: "bg-blue-700 text-neutral-50", tools: "neutral-900", badge: "neutral-900" },
 };
 
-export default function CardFormation({ diploma, school, start, end, current, theme, courses, frameworks, tools = [] }: Formation) {
+export default function CardFormation({ diploma, detail, school, start, end, current, theme, courses, frameworks, tools = [] }: Formation) {
     const t = themes[theme];
     return (
         <li className={`formation-item ${current ? "is-current" : ""}`}>
@@ -42,6 +43,7 @@ export default function CardFormation({ diploma, school, start, end, current, th
                     <span className="h2 block">{school}</span>
                     <span className="sr-only">, </span>
                     <span className="formation-diploma">{diploma}</span>
+                    {detail && <><span className="sr-only">, </span><span className="formation-detail p block">{detail}</span></>}
                 </h3>
 
                 <ul aria-label="Enseignements" className="formation-courses p">

@@ -19,8 +19,7 @@ export default function CardProject({ project }: { project: Project }) {
                     alt=""
                     width={1410}
                     height={725}
-                    loading="lazy"
-                    className="w-full h-auto aspect-video object-cover"
+                    className="block w-full h-auto aspect-video object-cover"
                 />
                 <div className="project-details bg-blue-200 flex flex-col justify-between gap-lg">
                     <p className="text-blue-900">{description}</p>
