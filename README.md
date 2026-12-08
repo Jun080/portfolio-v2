@@ -55,5 +55,7 @@ Le site est vérifié avec axe, WAVE et HeadingsMap.
 
 ## Mise en ligne
 
-- **Open Graph** : copier `.env.example` en `.env` et y renseigner l'adresse du site (`VITE_SITE_URL=https://...`, sans slash final). Sur l'hébergeur, définir cette variable dans ses réglages. L'image de partage est `public/og-image.png`.
-- **Routes** : le site est une application monopage. L'hébergeur doit renvoyer `index.html` pour toutes les URL, sinon les pages `/projets/...` renvoient une erreur 404 quand on les ouvre directement.
+Le site est déployé sur Vercel, automatiquement à chaque push sur `main`. Chaque PR a aussi son propre lien d'aperçu.
+
+- **Open Graph** : l'adresse du site est définie par la variable `VITE_SITE_URL` dans les réglages du projet Vercel (sans slash final). En local, copier `.env.example` en `.env` si besoin. L'image de partage est `public/og-image.png`.
+- **Routes** : `vercel.json` renvoie toutes les URL vers `index.html`, pour que les pages `/projets/...` s'affichent aussi quand on les ouvre directement.
