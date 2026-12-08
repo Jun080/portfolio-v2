@@ -1,73 +1,59 @@
-# React + TypeScript + Vite
+# Portfolio - Morgane Dassonville
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio de Morgane Dassonville, développeuse front-end en alternance et en mastère Lead Developer Front End à l'ECV.
 
-Currently, two official plugins are available:
+Le site présente mes projets avec une étude de cas pour chacun, mes expériences, ma formation et mes compétences. Il est conçu pour respecter le **RGAA** (Référentiel général d'amélioration de l'accessibilité).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## React Compiler
+- **React 19** et **TypeScript**, avec **Vite**
+- **React Router** pour les pages projet
+- **Tailwind CSS** pour le style
+- **GSAP** (ScrollTrigger, ScrollSmoother) pour les animations au scroll
+- **lucide-react** pour les icônes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Lancer le projet
 
-## Expanding the ESLint configuration
+Il faut Node.js 20 ou plus récent.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev       # serveur de développement
+npm run build     # vérification TypeScript puis build dans dist/
+npm run preview   # prévisualiser le build
+npm run lint      # ESLint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/
+│   ├── layout/     # header (menu burger en mobile) et footer
+│   ├── sections/   # sections de la page d'accueil
+│   └── ui/         # boutons, tags, cartes
+├── data/
+│   └── projects.tsx  # contenu des projets et des études de cas
+├── hooks/          # animations GSAP et titre de page
+├── pages/          # accueil, page projet, page introuvable
+└── styles/         # styles globaux et typographie
+public/
+└── img/projets/    # captures des projets (WebP)
+```
+
+Pour ajouter ou modifier un projet, tout se passe dans `src/data/projects.tsx`. Le numéro et la page `/projets/<slug>` sont générés automatiquement à partir de l'ordre de la liste.
+
+## Accessibilité
+
+- Navigation complète au clavier, lien d'évitement et focus toujours visible
+- Contrastes d'au moins 4,5:1
+- Titres, listes et zones de page structurés pour les lecteurs d'écran
+- Liens qui ouvrent un nouvel onglet signalés
+- Animations désactivées quand le système demande de réduire les mouvements (`prefers-reduced-motion`)
+
+Le site est vérifié avec axe, WAVE et HeadingsMap.
+
+## Mise en ligne
+
+- **Open Graph** : copier `.env.example` en `.env` et y renseigner l'adresse du site (`VITE_SITE_URL=https://...`, sans slash final). Sur l'hébergeur, définir cette variable dans ses réglages. L'image de partage est `public/og-image.png`.
+- **Routes** : le site est une application monopage. L'hébergeur doit renvoyer `index.html` pour toutes les URL, sinon les pages `/projets/...` renvoient une erreur 404 quand on les ouvre directement.

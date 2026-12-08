@@ -92,15 +92,17 @@ export function useHeaderVisibility() {
 export function useStickyCardsAnimation(container: RefObject<HTMLElement | null>) {
     useEffect(() => {
         const mm = gsap.matchMedia();
-        mm.add(MOTION_OK, () => {
+        mm.add({ motion: MOTION_OK, desktop: "(min-width: 1024px)" }, (context) => {
+            const { desktop } = context.conditions as { desktop: boolean };
+            if (!(context.conditions as { motion: boolean }).motion) return;
             container.current?.querySelectorAll<HTMLElement>(".card-wrapper").forEach((wrapper) => {
                 const card = wrapper.querySelector(".card");
                 if (!card) return;
                 gsap.timeline({
                     scrollTrigger: {
                         trigger: wrapper,
-                        start: "top 50px top",
-                        end: "center top",
+                        start: desktop ? "top 50px" : "center center",
+                        end: desktop ? "center top" : "bottom top",
                         scrub: true,
                     },
                 })

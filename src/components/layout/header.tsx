@@ -44,7 +44,7 @@ export default function Header() {
 
     return (
         <header className="w-full bg-neutral-100 header-visible">
-            <nav aria-label="Navigation principale" className="flex flex-col items-end lg:block px-base py-lg md:py-xxxl">
+            <nav aria-label="Navigation principale" className="flex flex-col items-end gap-xl lg:block px-base py-lg md:py-xxxl">
                 <button
                     ref={buttonRef}
                     type="button"
@@ -58,7 +58,7 @@ export default function Header() {
                 </button>
                 <ul
                     id="menu-principal"
-                    className={`${open ? "flex" : "hidden"} lg:flex flex-col items-end text-right lg:text-left lg:flex-row lg:flex-wrap lg:items-center gap-xl lg:gap-x-xxxl lg:gap-y-sm mt-xl lg:mt-0 text-neutral-900`}
+                    className={`${open ? "flex" : "hidden"} lg:flex flex-col items-end text-right lg:text-left lg:flex-row lg:flex-wrap lg:items-center gap-xl lg:gap-x-xxxl lg:gap-y-sm text-neutral-900`}
                 >
                     {links.map(({ href, label }) => (
                         <li key={href}>

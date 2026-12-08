@@ -1,5 +1,3 @@
-import { useState } from "react";
-import Button from "../ui/button";
 import { ArrowUpRight } from "lucide-react";
 
 const EMAIL = "morganedassonville08@gmail.com";
@@ -10,25 +8,16 @@ const networks = [
 ];
 
 export default function Contact() {
-    const [copyStatus, setCopyStatus] = useState("");
-
-    const copyEmail = async () => {
-        try {
-            await navigator.clipboard.writeText(EMAIL);
-            setCopyStatus("Adresse copiée dans le presse-papiers.");
-        } catch {
-            setCopyStatus("Copie impossible : sélectionnez l’adresse pour la copier.");
-        }
-    };
-
     return (
-        <section id="contact" aria-labelledby="contact-titre" className="w-full bg-neutral-900 text-neutral-100 px-base pt-base pb-double_base">
+        <section id="contact" aria-labelledby="contact-titre" className="w-full bg-neutral-900 text-neutral-100 flex flex-col gap-base px-base pt-base pb-double_base">
             <h2 id="contact-titre" className="h1 uppercase text-blue-300">Contact</h2>
 
-            <div className="contact-grid mt-base">
-                <p className="contact-intro">
-                    Une alternance, un projet ou simplement une question&nbsp;? <strong>Écrivez-moi</strong>, je serai ravie d’échanger.
-                </p>
+            <div className="contact-grid">
+                <div className="contact-intro">
+                    <p>Je recherche un <strong>poste de développeuse front-end</strong> après mon alternance, à partir de <strong>septembre 2027</strong>.</p>
+                    <p>Une offre, un projet ou simplement une question&nbsp;?</p>
+                    <p><strong>Écrivez-moi</strong>, je serai ravie d'échanger&nbsp;!</p>
+                </div>
 
                 <div className="flex flex-col gap-xxl">
                     <div className="flex flex-col gap-lg">
@@ -36,14 +25,6 @@ export default function Contact() {
                         <a className="contact-email text-neutral-50" href={`mailto:${EMAIL}`}>
                             {EMAIL.split("@")[0]}@<wbr />{EMAIL.split("@")[1]}
                         </a>
-                        <div className="flex flex-wrap items-center gap-lg">
-                            <Button color="blue-300" onClick={copyEmail}>
-                                Copier l’adresse
-                            </Button>
-                            <p role="status" className="button-text text-neutral-100">
-                                {copyStatus}
-                            </p>
-                        </div>
                     </div>
 
                     {(

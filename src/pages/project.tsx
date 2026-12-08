@@ -11,7 +11,7 @@ import Tag, { TagList } from "../components/ui/tag";
 import NotFound from "./not-found";
 
 const slugify = (text: string) =>
-    text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/['']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const TOC_OFFSET = 140;
 
@@ -76,8 +76,8 @@ function ProjectContent({ project, previous, next }: { project: Project; previou
 
     return (
         <article aria-labelledby="projet-titre">
-            <div className="project-hero bg-blue-900 text-neutral-100 px-base pt-[max(var(--space-double-base),12rem)] pb-base">
-                <nav aria-label="Fil d’Ariane">
+            <div className="project-hero bg-blue-900 text-neutral-100 flex flex-col gap-base px-base pt-[max(var(--space-double-base),12rem)] pb-base">
+                <nav aria-label="Fil d'Ariane">
                     <ol className="breadcrumb">
                         <li><Link to="/">Accueil</Link></li>
                         <li><Link to="/#projets">Projets</Link></li>
@@ -85,7 +85,7 @@ function ProjectContent({ project, previous, next }: { project: Project; previou
                     </ol>
                 </nav>
 
-                <div className="mt-base flex flex-col">
+                <div className="flex flex-col">
                     <div className="flex flex-wrap items-center gap-lg">
                         <p className="p-highlight text-blue-100">Projet {number}</p>
                         {inProgress && <Tag tone="neutral-100">En cours</Tag>}
@@ -93,7 +93,7 @@ function ProjectContent({ project, previous, next }: { project: Project; previou
                     <h1 id="projet-titre" className="project-title text-neutral-50">{title}</h1>
                 </div>
 
-                <div className="project-hero-grid mt-base">
+                <div className="project-hero-grid">
                     <div className="flex flex-col gap-xxl">
                         <p className="text-neutral-100 max-w-[60ch]">{description}</p>
                         <div className="flex flex-wrap gap-lg">
@@ -114,7 +114,7 @@ function ProjectContent({ project, previous, next }: { project: Project; previou
                         {facts.length > 0 && (
                             <dl className="project-facts">
                                 {facts.map(({ label, value }) => (
-                                    <div key={label}>
+                                    <div key={label} className="flex flex-col gap-xs">
                                         <dt className="button-text uppercase text-blue-100">{label}</dt>
                                         <dd className="p-highlight text-neutral-50">{value}</dd>
                                     </div>
@@ -130,18 +130,18 @@ function ProjectContent({ project, previous, next }: { project: Project; previou
 
                 <img
                     src={image}
-                    alt={imageAlt ?? `Capture d’écran de la page d’accueil de ${title}`}
+                    alt={imageAlt ?? `Capture d'écran de la page d'accueil de ${title}`}
                     width={1410}
                     height={725}
-                    className="mt-base w-full h-auto rounded-lg"
+                    className="w-full h-auto rounded-lg"
                 />
             </div>
 
             <div ref={bodyRef} className="project-body px-base py-base">
                 <div ref={asideRef} className="project-aside">
-                    <nav aria-labelledby="sommaire-titre">
+                    <nav aria-labelledby="sommaire-titre" className="flex flex-col gap-lg">
                         <h2 id="sommaire-titre" className="p-highlight text-neutral-900">Sommaire</h2>
-                        <ol className="project-toc mt-lg">
+                        <ol className="project-toc">
                             {sections.map((section, i) => (
                                 <li key={ids[i]}>
                                     <a href={`#${ids[i]}`} aria-current={activeId === ids[i] ? "true" : undefined}>
